@@ -37,7 +37,7 @@ export default function StudentsPage() {
       if (filters.semester) params.semester = filters.semester;
       if (filters.section) params.section = filters.section;
       const res = await studentsAPI.getAll(params);
-      setStudents(res.data?.data || []);
+      setStudents(res.data?.data?.students || []);
     } catch {
       toast.error("Failed to load students");
     } finally {
