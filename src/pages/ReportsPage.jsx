@@ -16,7 +16,7 @@ export default function ReportsPage() {
       reportsAPI.studentAttendance().catch(() => ({ data: { data: [] } })),
     ]).then(([dept, students]) => {
       setDeptData(dept.data?.data || []);
-      setStudentData(students.data?.data || []);
+      setStudentData(students.data?.data?.records || []);
     }).catch(() => toast.error("Failed to load reports"))
       .finally(() => setLoading(false));
   }, []);
